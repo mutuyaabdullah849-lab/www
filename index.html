@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wolokoso Saving Group</title>
+<link rel="stylesheet" href="style.css">
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+(function(){
+emailjs.init("WZkh6TOGm7QQDLgSa");
+})();
+</script>
+</head>
+<body>
+
+<div class="container">
+<div class="header">
+<h2>💰 Wolokoso Saving Group</h2>
+<p class="subtitle">Building Tomorrow, Saving Today</p>
+</div>
+
+<div class="info-box">
+<p><strong>📍 Location:</strong> Butaleja-Doho<br>
+<strong>📧 Email:</strong> wolokososavinggroup26@gmail.com</p>
+</div>
+
+<!-- TABS NAVIGATION -->
+<div class="tabs">
+<button class="tab-btn active" data-tab="form">Save Money</button>
+<button class="tab-btn" data-tab="stats">My Savings</button>
+<button class="tab-btn" data-tab="help">Help Center</button>
+</div>
+
+<!-- SAVE MONEY TAB -->
+<div id="form" class="tab-content active">
+<form id="savingForm">
+
+<label>Date:</label>
+<input type="date" name="date" required>
+
+<label>Full Name:</label>
+<input type="text" name="name" placeholder="Your full name" required>
+
+<label>Email:</label>
+<input type="email" name="email" placeholder="Your email address" required>
+
+<label>Phone:</label>
+<input type="tel" name="phone" placeholder="Phone number (256...)" required>
+
+<label>Saving Amount:</label>
+<div class="amount-input">
+<input type="number" name="amount" placeholder="5000 - 1000000" min="5000" max="1000000" required>
+<span class="currency">UGX</span>
+</div>
+<small>Minimum: 5,000 | Maximum: 1,000,000</small>
+
+<label>Payment Method:</label>
+<select name="paymentMethod" required>
+<option value="">Select payment method</option>
+<option value="Mobile Money">Mobile Money (MTN/Airtel)</option>
+<option value="Bank Transfer">Bank Transfer</option>
+<option value="Cash">Cash Payment</option>
+</select>
+
+<label>Photo Receipt:</label>
+<div class="photo-upload">
+<input type="file" id="photo" accept="image/*" required>
+<span class="upload-hint">📸 Upload payment receipt or proof</span>
+</div>
+<img id="preview" style="display:none;" />
+
+<label class="checkbox">
+<input type="checkbox" name="terms" required>
+<span>I agree to the Wolokoso Saving Group terms & conditions</span>
+</label>
+
+<button type="submit" class="btn-save">Save Money</button>
+<button type="reset" class="btn-reset">Clear Form</button>
+
+</form>
+</div>
+
+<!-- MY SAVINGS TAB -->
+<div id="stats" class="tab-content">
+<div class="stats-container">
+<div class="stat-card">
+<h4>Total Saved</h4>
+<p class="stat-value" id="totalSaved">0 UGX</p>
+</div>
+<div class="stat-card">
+<h4>Transactions</h4>
+<p class="stat-value" id="totalTransactions">0</p>
+</div>
+<div class="stat-card">
+<h4>Last Saved</h4>
+<p class="stat-value" id="lastSaved">N/A</p>
+</div>
+</div>
+
+<h3>Recent Transactions</h3>
+<div id="transactionsList" class="transactions-list">
+<p class="empty-message">No transactions yet. Start saving!</p>
+</div>
+</div>
+
+<!-- HELP CENTER TAB -->
+<div id="help" class="tab-content">
+<h3>Help Center</h3>
+
+<div class="help-box">
+<h4>👨‍💼 Chairperson</h4>
+<a href="tel:0788038536" class="contact-btn phone">📞 Call</a>
+<a href="https://wa.me/256788038536" class="contact-btn whatsapp" target="_blank">💬 WhatsApp</a>
+<a href="sms:0788038536" class="contact-btn sms">📱 SMS</a>
+</div>
+
+<div class="help-box">
+<h4>📋 Secretary</h4>
+<a href="tel:0757640767" class="contact-btn phone">📞 Call</a>
+<a href="https://wa.me/256757640767" class="contact-btn whatsapp" target="_blank">💬 WhatsApp</a>
+<a href="sms:0757640767" class="contact-btn sms">📱 SMS</a>
+</div>
+
+<div class="help-box">
+<h4>💵 Treasurer</h4>
+<a href="tel:0765042710" class="contact-btn phone">📞 Call</a>
+<a href="https://wa.me/256765042710" class="contact-btn whatsapp" target="_blank">💬 WhatsApp</a>
+<a href="sms:0758294286" class="contact-btn sms">📱 SMS</a>
+</div>
+
+<div class="faq-box">
+<h4>❓ FAQs</h4>
+<details>
+<summary>What is the minimum saving amount?</summary>
+<p>The minimum saving amount is 5,000 UGX. You can save up to 1,000,000 UGX per transaction.</p>
+</details>
+<details>
+<summary>How long does it take to confirm my savings?</summary>
+<p>Your savings are confirmed within 24 hours after submission and verification.</p>
+</details>
+<details>
+<summary>What payment methods do you accept?</summary>
+<p>We accept Mobile Money (MTN/Airtel), Bank Transfers, and Cash payments.</p>
+</details>
+</div>
+</div>
+
+<!-- MODAL FOR PHOTO PREVIEW -->
+<div id="photoModal" class="modal">
+<div class="modal-content">
+<span class="close-modal">&times;</span>
+<h3>Received Photo</h3>
+<img id="modalPhoto" src="" alt="Received photo">
+<p id="modalInfo"></p>
+</div>
+</div>
+
+<p class="footer">© 2026 Wolokoso Saving Group. Thank you for saving with us!</p>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+min-height: 100vh;
+padding: 20px;
+}
+
+.container {
+width: 90%;
+max-width: 600px;
+margin: auto;
+background: white;
+padding: 30px;
+border-radius: 20px;
+box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+from {
+opacity: 0;
+transform: translateY(-20px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+.header {
+text-align: center;
+margin-bottom: 30px;
+border-bottom: 3px solid #667eea;
+padding-bottom: 20px;
+}
+
+.header h2 {
+color: #333;
+font-size: 28px;
+margin-bottom: 5px;
+}
+
+.subtitle {
+color: #667eea;
+font-size: 14px;
+font-weight: 600;
+}
+
+.info-box {
+background: #f0f4ff;
+padding: 15px;
+border-radius: 10px;
+margin-bottom: 20px;
+border-left: 4px solid #667eea;
+font-size: 14px;
+color: #333;
+}
+
+/* TABS */
+.tabs {
+display: flex;
+gap: 10px;
+margin-bottom: 25px;
+border-bottom: 2px solid #eee;
+overflow-x: auto;
+}
+
+.tab-btn {
+background: none;
+border: none;
+padding: 12px 20px;
+cursor: pointer;
+font-size: 14px;
+font-weight: 600;
+color: #999;
+transition: all 0.3s ease;
+border-bottom: 3px solid transparent;
+position: relative;
+bottom: -2px;
+}
+
+.tab-btn.active {
+color: #667eea;
+border-bottom-color: #667eea;
+}
+
+.tab-btn:hover {
+color: #667eea;
+}
+
+.tab-content {
+display: none;
+animation: fadeIn 0.3s ease-out;
+}
+
+.tab-content.active {
+display: block;
+}
+
+@keyframes fadeIn {
+from { opacity: 0; }
+to { opacity: 1; }
+}
+
+/* FORM */
+form {
+display: flex;
+flex-direction: column;
+gap: 15px;
+}
+
+label {
+font-weight: 600;
+color: #333;
+font-size: 14px;
+margin-bottom: -10px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="number"],
+select {
+padding: 12px;
+border-radius: 8px;
+border: 1.5px solid #ddd;
+font-size: 14px;
+transition: all 0.3s ease;
+font-family: inherit;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+input[type="date"]:focus,
+input[type="number"]:focus,
+select:focus {
+outline: none;
+border-color: #667eea;
+box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+select {
+cursor: pointer;
+background-color: white;
+}
+
+.amount-input {
+position: relative;
+}
+
+.amount-input input {
+padding-right: 50px;
+}
+
+.currency {
+position: absolute;
+right: 15px;
+top: 50%;
+transform: translateY(-50%);
+color: #999;
+font-weight: 600;
+}
+
+small {
+color: #999;
+font-size: 12px;
+margin-top: -8px;
+}
+
+.photo-upload {
+position: relative;
+border: 2px dashed #667eea;
+border-radius: 8px;
+padding: 20px;
+text-align: center;
+background: #f9f9f9;
+cursor: pointer;
+transition: all 0.3s ease;
+}
+
+.photo-upload:hover {
+background: #f0f4ff;
+border-color: #764ba2;
+}
+
+.photo-upload input[type="file"] {
+display: none;
+}
+
+.upload-hint {
+color: #667eea;
+font-weight: 500;
+display: block;
+}
+
+#preview {
+width: 100%;
+margin-top: 15px;
+border-radius: 10px;
+border: 1px solid #ddd;
+max-height: 300px;
+object-fit: cover;
+}
+
+.checkbox {
+display: flex;
+align-items: center;
+gap: 10px;
+cursor: pointer;
+font-weight: normal;
+font-size: 14px;
+margin-top: 5px;
+}
+
+.checkbox input[type="checkbox"] {
+width: 18px;
+height: 18px;
+cursor: pointer;
+accent-color: #667eea;
+}
+
+.checkbox span {
+color: #333;
+}
+
+/* BUTTONS */
+.btn-save,
+.btn-reset {
+padding: 14px;
+border: none;
+border-radius: 8px;
+font-size: 16px;
+font-weight: 600;
+cursor: pointer;
+transition: all 0.3s ease;
+}
+
+.btn-save {
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+color: white;
+}
+
+.btn-save:hover {
+transform: translateY(-2px);
+box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+
+.btn-save:active {
+transform: translateY(0);
+}
+
+.btn-reset {
+background: #f0f0f0;
+color: #333;
+margin-top: -10px;
+}
+
+.btn-reset:hover {
+background: #e0e0e0;
+}
+
+/* STATS */
+.stats-container {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+gap: 15px;
+margin-bottom: 25px;
+}
+
+.stat-card {
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+color: white;
+padding: 20px;
+border-radius: 10px;
+text-align: center;
+}
+
+.stat-card h4 {
+font-size: 14px;
+margin-bottom: 8px;
+opacity: 0.9;
+}
+
+.stat-value {
+font-size: 24px;
+font-weight: 700;
+}
+
+.transactions-list {
+margin-top: 15px;
+}
+
+.transaction-item {
+background: #f9f9f9;
+padding: 12px;
+border-left: 4px solid #667eea;
+border-radius: 5px;
+margin-bottom: 10px;
+font-size: 13px;
+}
+
+.transaction-item p {
+margin: 3px 0;
+color: #333;
+}
+
+.transaction-date {
+color: #999;
+font-size: 12px;
+}
+
+.transaction-amount {
+font-weight: 600;
+color: #667eea;
+}
+
+.empty-message {
+text-align: center;
+color: #999;
+padding: 20px;
+}
+
+/* HELP CENTER */
+.help-box {
+background: #f9f9f9;
+padding: 20px;
+margin: 15px 0;
+border-radius: 10px;
+border-left: 4px solid #667eea;
+}
+
+.help-box h4 {
+margin-bottom: 12px;
+color: #333;
+font-size: 15px;
+}
+
+.contact-btn {
+display: inline-block;
+padding: 8px 12px;
+margin-right: 10px;
+margin-bottom: 8px;
+border-radius: 6px;
+text-decoration: none;
+font-size: 13px;
+font-weight: 600;
+transition: all 0.3s ease;
+}
+
+.contact-btn.phone {
+background: #e3f2fd;
+color: #1976d2;
+}
+
+.contact-btn.whatsapp {
+background: #e8f5e9;
+color: #25d366;
+}
+
+.contact-btn.sms {
+background: #fff3e0;
+color: #f57c00;
+}
+
+.contact-btn:hover {
+transform: translateY(-2px);
+box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.faq-box {
+background: #f9f9f9;
+padding: 20px;
+margin: 15px 0;
+border-radius: 10px;
+border-left: 4px solid #667eea;
+}
+
+.faq-box h4 {
+margin-bottom: 15px;
+color: #333;
+}
+
+details {
+margin-bottom: 12px;
+}
+
+summary {
+cursor: pointer;
+font-weight: 600;
+color: #333;
+padding: 10px;
+background: white;
+border-radius: 6px;
+transition: all 0.3s ease;
+}
+
+summary:hover {
+background: #f0f4ff;
+}
+
+details p {
+padding: 10px;
+padding-left: 15px;
+color: #666;
+font-size: 14px;
+}
+
+/* MODAL */
+.modal {
+display: none;
+position: fixed;
+z-index: 1000;
+left: 0;
+top: 0;
+width: 100%;
+height: 100%;
+background-color: rgba(0,0,0,0.5);
+animation: fadeIn 0.3s ease-out;
+}
+
+.modal-content {
+background-color: white;
+margin: 5% auto;
+padding: 30px;
+border-radius: 15px;
+width: 90%;
+max-width: 500px;
+box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+text-align: center;
+position: relative;
+}
+
+.modal-content h3 {
+color: #667eea;
+margin-bottom: 15px;
+}
+
+#modalPhoto {
+width: 100%;
+max-height: 400px;
+border-radius: 10px;
+margin: 15px 0;
+object-fit: cover;
+border: 1px solid #ddd;
+}
+
+#modalInfo {
+color: #666;
+font-size: 14px;
+margin-top: 15px;
+}
+
+.close-modal {
+position: absolute;
+right: 15px;
+top: 15px;
+font-size: 28px;
+font-weight: bold;
+color: #999;
+cursor: pointer;
+transition: color 0.3s ease;
+}
+
+.close-modal:hover {
+color: #333;
+}
+
+/* FOOTER */
+.footer {
+text-align: center;
+margin-top: 30px;
+padding-top: 15px;
+border-top: 1px solid #eee;
+font-size: 12px;
+color: #999;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+.container {
+padding: 20px;
+border-radius: 15px;
+}
+
+.header h2 {
+font-size: 22px;
+}
+
+.stats-container {
+grid-template-columns: 1fr;
+}
+
+.tabs {
+gap: 5px;
+}
+
+.tab-btn {
+padding: 10px 15px;
+font-size: 13px;
+}
+}
+</style>
+<script>
+const photoInput = document.getElementById("photo");
+const preview = document.getElementById("preview");
+const modal = document.getElementById("photoModal");
+const modalPhoto = document.getElementById("modalPhoto");
+const modalInfo = document.getElementById("modalInfo");
+const closeModal = document.querySelector(".close-modal");
+const tabBtns = document.querySelectorAll(".tab-btn");
+const tabContents = document.querySelectorAll(".tab-content");
+
+// PHOTO PREVIEW - LOCAL
+photoInput.addEventListener("change", function () {
+const file = this.files[0];
+
+if (file) {
+const reader = new FileReader();
+
+reader.onload = function () {
+preview.style.display = "block";
+preview.src = reader.result;
+};
+
+reader.readAsDataURL(file);
+}
+});
+
+// TAB SWITCHING
+tabBtns.forEach(btn => {
+btn.addEventListener("click", function () {
+const tabName = this.getAttribute("data-tab");
+
+// Hide all tabs
+tabContents.forEach(content => {
+content.classList.remove("active");
+});
+
+// Remove active from all buttons
+tabBtns.forEach(b => {
+b.classList.remove("active");
+});
+
+// Show selected tab
+document.getElementById(tabName).classList.add("active");
+this.classList.add("active");
+});
+});
+
+// FORM SUBMIT
+document.getElementById("savingForm").addEventListener("submit", function(e){
+e.preventDefault();
+
+const form = this;
+const formData = {
+date: form.date.value,
+name: form.name.value,
+email: form.email.value,
+phone: form.phone.value,
+amount: form.amount.value,
+paymentMethod: form.paymentMethod.value,
+};
+
+// DISABLE BUTTON
+const submitBtn = form.querySelector(".btn-save");
+submitBtn.disabled = true;
+submitBtn.textContent = "Processing...";
+
+// SEND TO ADMIN
+emailjs.send("service_y17uayu", "template_ylnzyuf", {
+date: formData.date,
+name: formData.name,
+email: formData.email,
+phone: formData.phone,
+amount: formData.amount,
+paymentMethod: formData.paymentMethod,
+to_email: "mutuyaabdullah849@gmail.com"
+})
+.then(() => {
+
+// AUTO REPLY TO MEMBER
+emailjs.send("service_y17uayu", "template_7pillkf", {
+name: formData.name,
+email: formData.email,
+message: "Thank you for saving UGX " + formData.amount + ". Your savings are being processed. We will confirm within 24 hours. Remember, saving can change someone's priority! 💪"
+});
+
+// SAVE TO LOCAL STORAGE
+saveTransaction(formData);
+
+alert("✅ Saved successfully! Check your email for confirmation.");
+form.reset();
+preview.style.display = "none";
+submitBtn.disabled = false;
+submitBtn.textContent = "Save Money";
+
+}, (error) => {
+alert("❌ Failed to send: " + JSON.stringify(error));
+submitBtn.disabled = false;
+submitBtn.textContent = "Save Money";
+});
+});
+
+// SAVE TRANSACTION TO LOCAL STORAGE
+function saveTransaction(data) {
+let transactions = JSON.parse(localStorage.getItem("transactions")) || [];
+
+transactions.unshift({
+date: data.date,
+name: data.name,
+amount: data.amount,
+paymentMethod: data.paymentMethod,
+timestamp: new Date().toISOString()
+});
+
+localStorage.setItem("transactions", JSON.stringify(transactions));
+updateStats();
+}
+
+// UPDATE STATISTICS
+function updateStats() {
+let transactions = JSON.parse(localStorage.getItem("transactions")) || [];
+
+let totalSaved = 0;
+transactions.forEach(t => {
+totalSaved += parseInt(t.amount) || 0;
+});
+
+document.getElementById("totalSaved").textContent = totalSaved.toLocaleString() + " UGX";
+document.getElementById("totalTransactions").textContent = transactions.length;
+
+if (transactions.length > 0) {
+document.getElementById("lastSaved").textContent = new Date(transactions[0].timestamp).toLocaleDateString();
+}
+
+// DISPLAY TRANSACTIONS
+displayTransactions(transactions);
+}
+
+// DISPLAY TRANSACTIONS LIST
+function displayTransactions(transactions) {
+const listContainer = document.getElementById("transactionsList");
+
+if (transactions.length === 0) {
+listContainer.innerHTML = '<p class="empty-message">No transactions yet. Start saving!</p>';
+return;
+}
+
+let html = '';
+transactions.forEach((t, index) => {
+html += `
+<div class="transaction-item">
+<p><strong>${t.name}</strong> - ${t.paymentMethod}</p>
+<p class="transaction-amount">UGX ${parseInt(t.amount).toLocaleString()}</p>
+<p class="transaction-date">Saved on: ${new Date(t.date).toLocaleDateString()}</p>
+</div>
+`;
+});
+
+listContainer.innerHTML = html;
+}
+
+// CLOSE MODAL
+closeModal.addEventListener("click", function () {
+modal.style.display = "none";
+});
+
+window.addEventListener("click", function (event) {
+if (event.target == modal) {
+modal.style.display = "none";
+}
+});
+
+// SHOW PHOTO IN MODAL (simulating received photo after email)
+function showReceivedPhoto() {
+const photoData = localStorage.getItem("lastPhoto");
+if (photoData) {
+modalPhoto.src = photoData;
+modalInfo.textContent = "✅ Photo received and confirmed!";
+modal.style.display = "block";
+}
+}
+
+// INITIALIZE PAGE
+window.addEventListener("DOMContentLoaded", function () {
+updateStats();
+});
+
+// VALIDATE AMOUNT INPUT
+document.querySelector('input[name="amount"]').addEventListener("input", function () {
+const value = parseInt(this.value);
+if (value < 5000) {
+this.value = 5000;
+alert("Minimum amount is 5,000 UGX");
+} else if (value > 1000000) {
+this.value = 1000000;
+alert("Maximum amount is 1,000,000 UGX");
+}
+});
+
+// CLICK ON PHOTO UPLOAD AREA TO TRIGGER FILE INPUT
+document.querySelector(".photo-upload").addEventListener("click", function () {
+photoInput.click();
+});
+  </script>
